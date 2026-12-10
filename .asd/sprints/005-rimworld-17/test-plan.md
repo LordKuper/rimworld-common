@@ -56,4 +56,4 @@ responsibility:
 
 | ID | Entry | Location | Symptom | Failing test | Status | Fix commit |
 |---|---|---|---|---|---|---|
-| D-1 | 1 | `scripts/coverage.ps1` | `RIMWORLD_DIR managed dir not found: D:\Games\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed` | `powershell -ExecutionPolicy Bypass -File scripts/coverage.ps1` exits 1 | pending | |
+| D-1 | 1 | `scripts/coverage.ps1` | `RIMWORLD_DIR managed dir not found: D:\Games\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed` | `powershell -ExecutionPolicy Bypass -File scripts/coverage.ps1` exits 1 | fixed | `a347958b5a268cdeacb7ab8c8ae6ff22595ac8bc` |
