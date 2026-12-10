@@ -31,7 +31,7 @@ Material risk: change: documentation accuracy
 ### Task 4: Adapt existing tests
 Material risk: change: test-host compatibility
 Test-only: Source/LordKuper.Common.Tests/**
-- [ ] Migrate test project configuration, assembly resolver and existing test callers to .NET 10, installed game assemblies and current compatible test packages including AwesomeAssertions, preserving assertions and verifying test discovery. AC-3, AC-4.
+- [x] Migrate test project configuration, assembly resolver and existing test callers to .NET 10, installed game assemblies and current compatible test packages including AwesomeAssertions, preserving assertions and verifying test discovery. AC-3, AC-4.
 
 ## Risks
 - Runtime integration and optional mod integration require validation in the installed game; report any remaining manual coverage.
@@ -45,6 +45,7 @@ Test-only: Source/LordKuper.Common.Tests/**
 | 2 | 4 |
 
 - Task 4 follows Task 1; build the production project after Task 1, then the combined solution after Task 4.
+- Integration: update `.asd/project/commands.yaml` and the project-owned common and coding guidance to reflect the selected SDK and dependencies; resolve solution formatting and inspection failures, then verify both build configurations and track the Release payload.
 
 ## Decision coverage
 

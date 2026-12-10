@@ -38,10 +38,10 @@ responsibility:
 
 - Use the project `Logger` (`Source/Logger.cs`). Actionable, gated, no spam.
 
-## Testing (NUnit + FluentAssertions)
+## Testing (NUnit + AwesomeAssertions)
 
-- Test framework is **NUnit 4.6.x** (`[Test]`, `[TestCase]`, `[SetUp]`/`[TearDown]`, `[SetUpFixture]`/`[OneTimeSetUp]`); runner is `NUnit3TestAdapter` 6.x; host is `Microsoft.NET.Test.Sdk`. Assertions are **FluentAssertions 7.x** (`.Should()`) — do NOT use NUnit `Assert.*` / `Assert.That`. FluentAssertions is pinned to 7.x (Apache-2.0); never float to 8.x (commercial license).
-- Use the global `<Using Include="NUnit.Framework" />` and `<Using Include="FluentAssertions" />` rather than per-file `using` directives.
+- Test framework is **NUnit 5** (`[Test]`, `[TestCase]`, `[SetUp]`/`[TearDown]`, `[SetUpFixture]`/`[OneTimeSetUp]`); runner is `NUnit3TestAdapter` 6.x; host is `Microsoft.NET.Test.Sdk`. Assertions use **AwesomeAssertions 9** (`.Should()`) — do NOT use NUnit `Assert.*` / `Assert.That`.
+- Use the global `<Using Include="NUnit.Framework" />` and `<Using Include="AwesomeAssertions" />` rather than per-file `using` directives.
 - **Static state isolation** — tests mutating global/cached/static state MUST save/restore via per-test `[SetUp]` (snapshot) / `[TearDown]` (restore) on a shared base class. Use per-test `[SetUp]`/`[TearDown]` (not per-class `[OneTimeSetUp]`) so each test gets true isolation. NUnit runs non-parallel by default; mark static-touching classes `[NonParallelizable]` to make the serialization intent explicit and never add `[assembly: Parallelizable]`.
 - The RimWorld `AppDomain.AssemblyResolve` handler MUST be registered before any RimWorld-typed test type loads — house it in a namespace-less (global) `[SetUpFixture]` with `[OneTimeSetUp]`.
 - Do not depend on test execution order.

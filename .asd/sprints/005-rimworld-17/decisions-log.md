@@ -43,3 +43,5 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 - 2026-12-11 — route Task 3: standard, dispatch HEAD 0c11465; risk change: documentation accuracy
 - 2026-12-11 — reconstruction: landed Task 1 at 761bda4, Task 2 at adbda74, Task 3 at 14b5554; re-dispatched none. Their shared solution build/lint remains pending after Task 4; production Debug/Release and translation checks passed.
 - 2026-12-11 — route Task 4: standard, dispatch HEAD 761bda4
+- 2026-12-11 — Task 4 completed in d7c8d21; test discovery 187, 184 passed and 3 existing skips in both configurations. Shared lint remains pending.
+- 2026-12-11 — integration updates project-owned commands and guidance for the installed SDK and approved NUnit/AwesomeAssertions versions; resolves the observed formatting and inspection failures.
