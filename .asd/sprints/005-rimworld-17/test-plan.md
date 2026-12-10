@@ -12,7 +12,7 @@ responsibility:
 | Entry | HEAD analysed | Scope |
 |---|---|---|
 | 1 | 03656f29 | full change surface |
-| 2 | | delta since entry 1 |
+| 2 | f58087b4 | delta since entry 1 |
 
 ## Risk → check decisions
 
@@ -53,6 +53,7 @@ responsibility:
 - Matched the isolated mod DLL hash against the tracked `1.7/Assemblies/LordKuper.Common.dll`. The game logged the requested mod list, `LordKuper.Common: Initializing (v.1.7.0.0)...`, and `Texture cache cleanup`. Stopped the isolated game after observing startup. The profile generated its own configuration under scratch. Logs are at `.asd/tmp/005-headless/stdout.log` and `.asd/tmp/005-headless/stderr.log`.
 
 - Optional startup repeat: selected Vanilla Expanded Framework and Vanilla Skills Expanded alongside Harmony and the isolated library. RimWorld logged the expanded mod list and library initialization, then reached texture cache cleanup. See `.asd/tmp/005-headless/vse-stdout.log`.
+- Line delta: tests +0/−0 (net 0); other +5443/−275 (net 5168)
 
 ## Defects
 

@@ -51,3 +51,4 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 - 2026-12-11 — reconstruction: landed D-1 in a347958 with test-plan status fixed in 50085e0; re-dispatched none. Full coverage validation returns to impl-test.
 - 2026-12-11 — impl test-fix: defects D-1 resolved
 - 2026-12-10 — impl-test: defects D-1 → impl test-fix (digest 215cbb79af736c2e1aa51035acc42114bc4d493890b257d4e47a432b7a6919b6)
+- 2026-12-10 — impl-test: impacted set green (184 passed, 3 skipped), 0/0 tests
