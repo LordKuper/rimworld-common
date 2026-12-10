@@ -28,7 +28,7 @@ custom:
 
   # @google/design.md tooling (Windows pattern; run from project root).
   # Run designmd-install once per session before first lint/diff/export.
-  designmd-install: "npm install @google/design.md"
+  designmd-install: "npm install --no-save @google/design.md"
   designmd-lint:    "node_modules\\.bin\\design.md.cmd lint design\\ux\\DESIGN.md"
   designmd-diff:    "node_modules\\.bin\\design.md.cmd diff"
   designmd-export:  "node_modules\\.bin\\design.md.cmd export --format json-tailwind design\\ux\\DESIGN.md"
