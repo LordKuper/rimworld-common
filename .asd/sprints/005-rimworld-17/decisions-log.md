@@ -37,3 +37,9 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 ## Entries
 
 <!-- entries appended below this line -->
+
+- 2026-12-11 — route Task 2: standard, dispatch HEAD fcaa512; risk change: translation-key correctness
+- 2026-12-11 — route Task 1: escalated, dispatch HEAD fcaa512; risk change: cross-domain
+- 2026-12-11 — route Task 3: standard, dispatch HEAD 0c11465; risk change: documentation accuracy
+- 2026-12-11 — reconstruction: landed Task 1 at 761bda4, Task 2 at adbda74, Task 3 at 14b5554; re-dispatched none. Their shared solution build/lint remains pending after Task 4; production Debug/Release and translation checks passed.
+- 2026-12-11 — route Task 4: standard, dispatch HEAD 761bda4

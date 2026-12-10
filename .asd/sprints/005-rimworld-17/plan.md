@@ -17,16 +17,16 @@ Standing DoD applies (`sprint-lifecycle.md` "Plan file format"). Both configurat
 
 ### Task 1: Migrate build and runtime references
 Material risk: change: cross-domain
-- [ ] Update `Source/Directory.Build.props` and production project build configuration to use .NET 10 and installed 1.7 assemblies; update Harmony to match the installed runtime. AC-1, AC-3, AC-4.
-- [ ] Adapt production code to changed APIs as needed and keep game/Harmony dependencies out of the shipped output. Build Debug and Release into `1.7/Assemblies`. AC-1, AC-3, AC-4, AC-5.
+- [x] Update `Source/Directory.Build.props` and production project build configuration to use .NET 10 and installed 1.7 assemblies; update Harmony to match the installed runtime. AC-1, AC-3, AC-4.
+- [x] Adapt production code to changed APIs as needed and keep game/Harmony dependencies out of the shipped output. Build Debug and Release with temporary outputs and verify the configured default path is `1.7/Assemblies`; verify the actual output at the integration gate. AC-1, AC-3, AC-4, AC-5.
 
 ### Task 2: Update game resources and metadata
 Material risk: change: translation-key correctness
-- [ ] Correct the mismatched Chinese XML key in `1.6/Languages/ChineseSimplified/Keyed/Common_Keyed.xml`; compare keys and placeholders with English without altering other old-version files. Copy version-specific resources into `1.7`, including the corrected Chinese translation; add 1.7 to `About/About.xml`. AC-2, AC-5, AC-7.
+- [x] Correct the mismatched Chinese XML key in `1.6/Languages/ChineseSimplified/Keyed/Common_Keyed.xml`; compare keys and placeholders with English without altering other old-version files. Copy version-specific resources into `1.7`, including the corrected Chinese translation; add 1.7 to `About/About.xml`. AC-2, AC-5, AC-7.
 
 ### Task 3: Update build guidance
 Material risk: change: documentation accuracy
-- [ ] Update `README.md` and applicable project-owned build guidance to describe the installed-game path, .NET 10, both configurations, dependencies and 1.7 output. AC-1, AC-3, AC-6.
+- [x] Update `README.md` and applicable project-owned build guidance to describe the installed-game path, .NET 10, both configurations, dependencies and 1.7 output. AC-1, AC-3, AC-6.
 
 ### Task 4: Adapt existing tests
 Material risk: change: test-host compatibility
