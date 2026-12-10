@@ -42,9 +42,9 @@ public struct ActionButton
     public ActionButton(string label, Action action, string? tooltip = null, bool isEnabled = true)
     {
         if (string.IsNullOrEmpty(label)) throw new ArgumentNullException(nameof(label));
-        if (action == null) throw new ArgumentNullException(nameof(action));
+        ArgumentNullException.ThrowIfNull(action);
         Label = label;
-        Action = action ?? throw new ArgumentNullException(nameof(action));
+        Action = action;
         Tooltip = tooltip;
         IsEnabled = isEnabled;
     }

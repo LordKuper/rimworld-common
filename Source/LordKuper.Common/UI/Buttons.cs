@@ -38,7 +38,7 @@ public static class Buttons
     public static void DoActionButton(Rect rect, string? label, Action action,
         string? tooltip = null, bool isEnabled = true)
     {
-        if (action == null) throw new ArgumentNullException(nameof(action));
+        ArgumentNullException.ThrowIfNull(action);
         var font = Text.Font;
         Text.Font = GameFont.Small;
         var buttonRect = Layout.GetCenterRowRect(rect, ActionButtonHeight, out _, out _);
@@ -58,7 +58,7 @@ public static class Buttons
     public static float DoActionButtonGrid(Rect rect, ActionButton[] actionButtons,
         out Rect remRect)
     {
-        if (actionButtons == null) throw new ArgumentNullException(nameof(actionButtons));
+        ArgumentNullException.ThrowIfNull(actionButtons);
         if (actionButtons.Length == 0)
         {
             remRect = rect;
@@ -124,8 +124,8 @@ public static class Buttons
         string? enabledTooltip, Texture2D enabledIcon, string? disabledTooltip,
         Texture2D disabledIcon)
     {
-        if (getter == null) throw new ArgumentNullException(nameof(getter));
-        if (setter == null) throw new ArgumentNullException(nameof(setter));
+        ArgumentNullException.ThrowIfNull(getter);
+        ArgumentNullException.ThrowIfNull(setter);
         if (enabledIcon == null) throw new ArgumentNullException(nameof(enabledIcon));
         if (disabledIcon == null) throw new ArgumentNullException(nameof(disabledIcon));
         var value = getter();

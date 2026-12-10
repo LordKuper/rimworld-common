@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Globalization;
+using System.Text;
 using JetBrains.Annotations;
 using LordKuper.Common.Helpers;
 using RimWorld;
@@ -35,8 +36,10 @@ public class PassionCache(
     ///     Gets the description for the passion, including label, learning rate, and forget rate.
     /// </summary>
     public string Description { get; } = new StringBuilder().AppendLine(label).AppendLine()
-        .AppendLine(string.Format(Strings.Passions.LearnRateFactorDescription, learnRateFactor))
-        .AppendLine(string.Format(Strings.Passions.ForgetRateFactorDescription, forgetRateFactor))
+        .AppendLine(string.Format(CultureInfo.CurrentCulture, Strings.Passions.LearnRateFactorDescription,
+            learnRateFactor))
+        .AppendLine(string.Format(CultureInfo.CurrentCulture, Strings.Passions.ForgetRateFactorDescription,
+            forgetRateFactor))
         .ToString();
 
     /// <summary>

@@ -55,7 +55,7 @@ public static class ThingIconBox
         IReadOnlyList<Thing> things, Action<Thing>? rightClickAction,
         Func<Thing, string>? tooltipGetter)
     {
-        if (things == null) throw new ArgumentNullException(nameof(things));
+        ArgumentNullException.ThrowIfNull(things);
         var horizontalMargin = GUI.skin.verticalScrollbar.fixedWidth + Layout.ElementGapTiny * 2;
         var itemsPerRow = (int)Math.Floor((rect.width - horizontalMargin) /
                                           (ThingIconSize + Layout.ElementGapTiny));
@@ -125,7 +125,7 @@ public static class ThingIconBox
         IReadOnlyList<ThingDef> things, Action<ThingDef>? rightClickAction,
         Func<ThingDef, string>? tooltipGetter)
     {
-        if (things == null) throw new ArgumentNullException(nameof(things));
+        ArgumentNullException.ThrowIfNull(things);
         var horizontalMargin = GUI.skin.verticalScrollbar.fixedWidth + Layout.ElementGapTiny * 2;
         var itemsPerRow = (int)Math.Floor((rect.width - horizontalMargin) /
                                           (ThingIconSize + Layout.ElementGapTiny));

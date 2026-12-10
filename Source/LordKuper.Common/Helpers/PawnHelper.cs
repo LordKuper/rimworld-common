@@ -74,7 +74,7 @@ public static class PawnHelper
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="pawn" /> is <see langword="null" />.</exception>
     public static PawnPrimaryWeaponType GetPrimaryWeaponType(Pawn pawn)
     {
-        if (pawn == null) throw new ArgumentNullException(nameof(pawn));
+        ArgumentNullException.ThrowIfNull(pawn);
         var weapon = pawn.equipment?.Primary;
         if (weapon == null)
             return PawnPrimaryWeaponType.None;
@@ -91,8 +91,8 @@ public static class PawnHelper
     /// <returns>The highest <see cref="Passion" /> for the given work type, or <see cref="Passion.None" /> if unavailable.</returns>
     public static Passion GetWorkPassion(Pawn pawn, WorkTypeDef workType)
     {
-        if (pawn == null) throw new ArgumentNullException(nameof(pawn));
-        if (workType == null) throw new ArgumentNullException(nameof(workType));
+        ArgumentNullException.ThrowIfNull(pawn);
+        ArgumentNullException.ThrowIfNull(workType);
         return pawn.skills?.MaxPassionOfRelevantSkillsFor(workType) ?? Passion.None;
     }
 }

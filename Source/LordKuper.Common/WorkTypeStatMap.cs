@@ -179,9 +179,14 @@ public class WorkTypeStatMap
 
             var toRemove = new List<StatDef>();
             foreach (var def in statWeights.Keys)
+            {
                 if (!workTypeStatDefs.Contains(def))
                     toRemove.Add(def);
-            foreach (var def in toRemove) statWeights.Remove(def);
+            }
+            foreach (var def in toRemove)
+            {
+                statWeights.Remove(def);
+            }
         }
     }
 }
