@@ -57,7 +57,7 @@
 	<!-- EN: How much game ticks passes between burst shots -->
   <LordKuper.Common.Stats.LK_RangedWeapons_TicksBetweenBurstShots.Description>连发射击之间经过的游戏刻数</LordKuper.Common.Stats.LK_RangedWeapons_TicksBetweenBurstShots.Description>
 	<!-- EN: Average armor penetration -->
-  <LordKuper.Common.Stats.LK_RangedWeapons_AarmorPenetration.Label>平均护甲穿透</LordKuper.Common.Stats.LK_RangedWeapons_ArmorPenetration.Label>
+  <LordKuper.Common.Stats.LK_RangedWeapons_ArmorPenetration.Label>平均护甲穿透</LordKuper.Common.Stats.LK_RangedWeapons_ArmorPenetration.Label>
 	<!-- EN: The average amount of armor weapon will ignore each time it hits the target -->
   <LordKuper.Common.Stats.LK_RangedWeapons_ArmorPenetration.Description>武器每次击中目标时平均会忽略的护甲值</LordKuper.Common.Stats.LK_RangedWeapons_ArmorPenetration.Description>
 	<!-- EN: Stopping power -->
