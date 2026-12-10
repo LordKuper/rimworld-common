@@ -47,3 +47,4 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 - 2026-12-11 — integration updates project-owned commands and guidance for the installed SDK and approved NUnit/AwesomeAssertions versions; resolves the observed formatting and inspection failures.
 - 2026-12-11 — initial implementation assessed: Tasks 1–4 cover AC-1 through AC-7; Debug and Release solution builds and `dotnet format` pass, ReSharper inspection reports no warnings/errors. Existing tests found 184 passing and 3 historical skips. No new stubs. Final impacted and full-suite verification follows.
 - 2026-12-11 — verified configuration switching Release → Debug → Release: each output matches its configuration; DLL hash differences were caused by embedded Git revision metadata.
+- 2026-12-10 — impl-test: defects D-1 → impl test-fix (digest 215cbb79af736c2e1aa51035acc42114bc4d493890b257d4e47a432b7a6919b6)
