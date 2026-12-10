@@ -12,18 +12,13 @@ responsibility:
 | Entry | HEAD analysed | Scope |
 |---|---|---|
 | 1 | 03656f29 | full change surface |
+| 2 | | delta since entry 1 |
 
 ## Risk → check decisions
 
 | Change | Material risk | Chosen check | Decision | Reason |
 |---|---|---|---|---|
-| Release and Debug builds (AC-1, AC-3) | MSBuild targets the previous runtime, writes to an old version directory, or packages external assemblies | Solution builds with the installed game plus evaluated MSBuild output paths and a tracked payload inventory | keep | Integration built both configurations. `dotnet msbuild Source/LordKuper.Common/LordKuper.Common.csproj -getProperty:TargetFramework,OutputPath,TargetPath -p:Configuration=Debug` and the Release equivalent resolve `net10.0` and `1.7/Assemblies/LordKuper.Common.dll`. The shipped directory tracks only the mod DLL and its XML documentation. Assembly identity is version 1.7.0.0. |
-| Runner and game type loading (AC-3, AC-4) | The updated host does not discover RimWorld fixtures or execution breaks after discovery | Existing NUnit suite against the installed 1.7 assemblies | keep | Shared props and test-host dependencies affect all tests. The unfiltered run executed 187 cases, with 184 passes and three existing skips requiring `Verse.Translator`. The existing suite exercises pawn filtering, state isolation, helpers, stat calculations and work type rules. |
-| Production formatting and warning fixes (AC-4) | Exception contracts, current-culture defaults or loop behavior change | Existing NUnit suite and solution lint | keep | Existing checks cover changed contracts, including the `PawnFilter.Combine` null cases. Explicit current-culture arguments preserve the previous defaults. Tested the new LF rule with a scratch fixture: `dotnet format whitespace .asd/tmp/005-lint-seed --folder --verify-no-changes` exited 2 with `Seed.cs ENDOFLINE` on CRLF and exited 0 after LF restoration. |
-| Mod metadata and translations (AC-2, AC-7) | Malformed XML, missing localized keys or altered format placeholders | XML parsing, case-sensitive unique-key and placeholder comparison | keep | The pre-fix Chinese XML from the historical baseline failed on the mismatched start and end tags. All four changed metadata and 1.7 language documents parse. English, Russian and Simplified Chinese each have 115 keys, with no extras, omissions or changed placeholders. The corrected 1.6 and 1.7 Chinese XML matched after checkout line ending normalization. Direct validation avoids binding the long-lived test suite to a sprint-specific version. |
-| Historical payload (AC-5) | Migration regenerates files under a previously supported version | Git diff and untracked path inspection against `aa322e7433693148c35c97d81fb5109aa54d8c48` | keep | The only historical change is the authorized one-line XML key correction in `1.6/Languages/ChineseSimplified/Keyed/Common_Keyed.xml`. |
-| Game load and external Harmony runtime (AC-3, AC-4) | The packaged mod or matching Harmony runtime fails to load under Waylith | Real headless startup of the shipped 1.7 assembly in an isolated install and profile | keep | RimWorld 1.7.5028 rev893 reached texture cache cleanup after loading `LordKuper.Common` 1.7.0.0 with Harmony Mod 3.0.4.0 and Harmony 3.0.0.0-rc.7, with no error or exception entries. A base-game headless texture stub warning appeared in Verse. |
-| Build instructions and tool commands (AC-6) | A documented command still consumes the old installation or build output | Compare README and project guidance with effective configuration, then invoke the legacy coverage consumer | keep | Standard build/test paths match the new configuration. `powershell -ExecutionPolicy Bypass -File scripts/coverage.ps1` exited 1 on the obsolete Managed path (D-1). The leftover-term scan found older current-state claims in `design/product/concept.html` for documentation follow-up and historical design references. No agent-memory directory or hits. |
+| Coverage runner (D-1, AC-3, AC-6) | The script resolves obsolete game assemblies, instruments normal output, publishes empty coverage, or leaves temporary files on failure | Run the configured AltCover command against RimWorld 1.7 and compare report, directory state and binary hashes | none | The command directly exercises the affected boundary. Exit 0 produced a fresh Cobertura report with one package, 621 visits and 467 of 1082 covered points (43.16%). All 545 DLL, EXE and PDB files under the normal Debug, Release and shipped output directories kept the same names and SHA-256 hashes. The run's `coverage-*` directory disappeared. With `RIMWORLD_DIR` pointing to a nonexistent directory in the invocation shell, the same command stopped at the MSBuild path check, exited 1, removed the temporary output and left the successful report hash unchanged. The separate ignored `altcover-probe-*` diagnostic directory is outside this run's cleanup and remained present. |
 
 ## Removed tests
 
@@ -37,12 +32,19 @@ responsibility:
 
 ## Suite run
 
-- Command: `dotnet test Source/LordKuper.Common.Tests/LordKuper.Common.Tests.csproj "-p:OutDir=<repo>/.asd/tmp/005-test-prestrategy/"`
+- Command: `dotnet test Source/LordKuper.Common.Tests/LordKuper.Common.Tests.csproj "-p:OutDir=<repo>/.asd/tmp/005-test-entry2/"`
 - Scope: full
-- Scope evidence: Pre-strategy unfiltered run. Shared MSBuild configuration and test dependencies affect every fixture. The explicit output directory isolates the run from the tracked 1.7 release.
+- Scope evidence: Pre-strategy unfiltered run. The changed coverage wrapper invokes the entire test project. The explicit output directory isolates the normal run from the tracked 1.7 release.
 - Result: pass — 184 passed, 0 failed, 3 skipped, 187 total, exit 0.
-- Lint / build: pass at implementation integration for solution lint, ReSharper inspection, and Debug and Release builds.
-- HEAD: c68fcc3690a84ac3de7591deee9737b26d74f124
+- Lint / build: pass — solution format verification and Release solution build with isolated output, 0 warnings, 0 errors.
+- HEAD: 50085e0551f403c278cff160b5bdd73825328b79
+
+### Coverage evidence
+
+- Command: `powershell -ExecutionPolicy Bypass -File scripts/coverage.ps1`
+- Result: pass — exit 0, 184 passed, 0 failed, 3 skipped. Generated `TestResults/coverage.altcover.xml` with 467 covered points out of 1082 and 621 visits.
+- Failure-path check: ran the same command with `RIMWORLD_DIR` pointing to a nonexistent scratch path. Exit 1 from `Coverage build failed (exit code 1).` after the MSBuild game-path error. The previously published report and pre-existing test output remained available. No `coverage-*` directory remained after either run.
+- Checked HEAD: 50085e0551f403c278cff160b5bdd73825328b79
 
 ### In-game startup evidence
 
