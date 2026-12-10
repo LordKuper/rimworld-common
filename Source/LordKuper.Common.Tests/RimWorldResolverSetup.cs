@@ -1,6 +1,9 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 
 // NUnit discovers fixtures using the game references copied by MSBuild.
+[SuppressMessage("ReSharper", "CheckNamespace",
+    Justification = "NUnit requires the global namespace for a setup fixture that covers the entire test assembly.")]
 [SetUpFixture]
 public class RimWorldResolverSetup
 {
