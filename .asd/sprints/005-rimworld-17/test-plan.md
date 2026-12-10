@@ -32,12 +32,12 @@ responsibility:
 
 ## Suite run
 
-- Command: `dotnet test Source/LordKuper.Common.Tests/LordKuper.Common.Tests.csproj "-p:OutDir=<repo>/.asd/tmp/005-test-entry2/"`
+- Command: `dotnet test Source/LordKuper.Common.Tests/LordKuper.Common.Tests.csproj -p:OutDir=D:/Projects/rimworld-common/.asd/tmp/005-test-recovery/` — exit 0.
 - Scope: full
-- Scope evidence: Pre-strategy unfiltered run. The changed coverage wrapper invokes the entire test project. The explicit output directory isolates the normal run from the tracked 1.7 release.
+- Scope evidence: Unfiltered run of the complete test project (1 test assembly) with isolated output. HEAD matched before and after the checks. The code, test, build configuration, and release paths had zero staged, unstaged, or untracked changes in both checks. The release DLL hash was unchanged.
 - Result: pass — 184 passed, 0 failed, 3 skipped, 187 total, exit 0.
-- Lint / build: pass — solution format verification and Release solution build with isolated output, 0 warnings, 0 errors.
-- HEAD: 50085e0551f403c278cff160b5bdd73825328b79
+- Lint / build: pass — `dotnet format Source/LordKuper.Common.slnx --verify-no-changes --severity warn` (exit 0) and `dotnet build Source/LordKuper.Common.slnx -c Release -p:OutDir=D:/Projects/rimworld-common/.asd/tmp/005-release-recovery/` (exit 0, 0 warnings, 0 errors). The recovered `TestResults/jb-inspect.sarif` contains 0 errors and 0 warnings.
+- HEAD: 64713b78765e6c369a80c02f2d7378e55a3e45b5
 
 ### Coverage evidence
 
