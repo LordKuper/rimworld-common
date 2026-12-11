@@ -47,6 +47,8 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 - 2026-12-11 — integration updates project-owned commands and guidance for the installed SDK and approved NUnit/AwesomeAssertions versions; resolves the observed formatting and inspection failures.
 - 2026-12-11 — initial implementation assessed: Tasks 1–4 cover AC-1 through AC-7; Debug and Release solution builds and `dotnet format` pass, ReSharper inspection reports no warnings/errors. Existing tests found 184 passing and 3 historical skips. No new stubs. Final impacted and full-suite verification follows.
 - 2026-12-11 — verified configuration switching Release → Debug → Release: each output matches its configuration; DLL hash differences were caused by embedded Git revision metadata.
+- 2026-12-11 — quality waiver: user approved `CheckNamespace` suppression only in `Source/LordKuper.Common.Tests/RimWorldResolverSetup.cs`; the global NUnit fixture must register the assembly-wide resolver.
+- 2026-12-11 — impl-review wave-1/iter-01: finding 1 resolved by user-approved waiver; finding 2 routed to impl review-fix.
 - 2026-12-11 — route D-1: escalated, dispatch HEAD aa41f6d; risk change: cross-domain
 - 2026-12-11 — reconstruction: landed D-1 in a347958 with test-plan status fixed in 50085e0; re-dispatched none. Full coverage validation returns to impl-test.
 - 2026-12-11 — impl test-fix: defects D-1 resolved
