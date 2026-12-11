@@ -37,3 +37,8 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 ## Entries
 
 <!-- entries appended below this line -->
+
+## 2026-12-12 — Publish sprint PR
+
+- **Decision**: Publish PR #9 under adaptive policy.
+- **Rationale**: The user requested the sprint and approved its scope and quality waiver; implementation, reviews, full suite, coverage and startup checks passed.

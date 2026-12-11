@@ -18,6 +18,6 @@
   "updated_at": "2026-12-10T09:43:00Z",
   "review_fixes_pending": null,
   "test_defects_pending": null,
-  "pr": null,
+  "pr": {"number":9,"url":"https://github.com/LordKuper/rimworld-common/pull/9","state":"open"},
   "archived_at": null
 }
