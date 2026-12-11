@@ -39,6 +39,7 @@ responsibility:
 - Result: pass — 184 passed, 0 failed, 3 skipped, 187 total, exit 0.
 - Lint / build: pass — `dotnet format Source/LordKuper.Common.slnx --verify-no-changes --severity warn` (exit 0) and `dotnet build Source/LordKuper.Common.slnx -c Release -p:OutDir=D:/Projects/rimworld-common/.asd/tmp/005-release-entry3/` (exit 0, 0 warnings, 0 errors). ReSharper solution inspection with the verified build performed separately exited 0 and reported 0 errors and warnings.
 - HEAD: 80675e1259b51f29f7435ff3ef8cf72df6743000
+- Terminal full-suite reuse: the full run at `80675e1259b51f29f7435ff3ef8cf72df6743000` was reused after wave 1 iteration 2 approval; only sprint bookkeeping changed through `ebaca072574297838258f75c4ebacde4423bfc7f`.
 
 ### Coverage evidence
 
