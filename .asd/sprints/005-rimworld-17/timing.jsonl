@@ -97,3 +97,11 @@
 {"op":"close","id":"asd-tester impl-test#4","kind":"dispatch","parent":"impl-test#3","start":"2026-12-11T20:58:07.619Z","end":"2026-12-11T21:01:21.550Z","outcome":"done","attrs":{"agent":"asd-tester","tier":"standard","model":"sol","context_bytes":67289}}
 {"op":"close","id":"impl-test#3","kind":"phase","parent":null,"start":"2026-12-11T20:57:52.251Z","end":"2026-12-11T21:01:34.207Z","outcome":"done","attrs":{}}
 {"op":"open","id":"impl-review#2","kind":"phase","parent":null,"start":"2026-12-11T21:01:53.301Z","attrs":{}}
+{"op":"open","id":"impl-review wave-1/iter-02","kind":"review-iteration","parent":"impl-review#2","start":"2026-12-11T21:02:41.562Z","attrs":{"wave":"1","iteration":"2"}}
+{"op":"open","id":"combined wave-1/iter-02","kind":"dispatch","parent":"impl-review wave-1/iter-02","start":"2026-12-11T21:02:45.619Z","attrs":{"agent":"asd-reviewer-combined","wave":"1","iteration":"2","tier":"standard","model":"sol","context_bytes":75683}}
+{"op":"close","id":"combined wave-1/iter-02","kind":"dispatch","parent":"impl-review wave-1/iter-02","start":"2026-12-11T21:02:45.619Z","end":"2026-12-11T21:05:05.264Z","outcome":"done","attrs":{"agent":"asd-reviewer-combined","wave":"1","iteration":"2","tier":"standard","model":"sol","context_bytes":75683}}
+{"op":"close","id":"impl-review wave-1/iter-02","kind":"review-iteration","parent":"impl-review#2","start":"2026-12-11T21:02:41.562Z","end":"2026-12-11T21:05:32.155Z","outcome":"done","attrs":{"wave":"1","iteration":"2"}}
+{"op":"close","id":"impl-review#2","kind":"phase","parent":null,"start":"2026-12-11T21:01:53.301Z","end":"2026-12-11T21:05:32.155Z","outcome":"done","attrs":{}}
+{"op":"open","id":"design-promote#1","kind":"phase","parent":null,"start":"2026-12-11T21:05:59.753Z","attrs":{}}
+{"op":"close","id":"design-promote#1","kind":"phase","parent":null,"start":"2026-12-11T21:05:59.753Z","end":"2026-12-11T21:07:44.762Z","outcome":"done","attrs":{}}
+{"op":"open","id":"cleanup#1","kind":"phase","parent":null,"start":"2026-12-11T21:07:56.858Z","attrs":{}}
