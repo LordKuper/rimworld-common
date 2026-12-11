@@ -13,12 +13,13 @@ responsibility:
 |---|---|---|
 | 1 | 03656f29 | full change surface |
 | 2 | f58087b4 | delta since entry 1 |
+| 3 | | delta since entry 2 |
 
 ## Risk → check decisions
 
 | Change | Material risk | Chosen check | Decision | Reason |
 |---|---|---|---|---|
-| Coverage runner (D-1, AC-3, AC-6) | The script resolves obsolete game assemblies, instruments normal output, publishes empty coverage, or leaves temporary files on failure | Run the configured AltCover command against RimWorld 1.7 and compare report, directory state and binary hashes | none | The command directly exercises the affected boundary. Exit 0 produced a fresh Cobertura report with one package, 621 visits and 467 of 1082 covered points (43.16%). All 545 DLL, EXE and PDB files under the normal Debug, Release and shipped output directories kept the same names and SHA-256 hashes. The run's `coverage-*` directory disappeared. With `RIMWORLD_DIR` pointing to a nonexistent directory in the invocation shell, the same command stopped at the MSBuild path check, exited 1, removed the temporary output and left the successful report hash unchanged. The separate ignored `altcover-probe-*` diagnostic directory is outside this run's cleanup and remained present. |
+| Coverage publication guard (AC-3, AC-6, combined finding 2) | A successful process exit with zero discovered tests or zero visits could replace valid coverage | Configured coverage command on the current checkout and two seeded scenarios on a Git archive in scratch, exercising real VSTest and AltCover | none | The end-to-end command exercises discovery, instrumentation, collection, cleanup and publication. Both seeded cases publish a zero-line report on the previous script and fail safely on the fixed script. No NUnit test can exercise this boundary without starting the existing tooling. |
 
 ## Removed tests
 
@@ -32,19 +33,20 @@ responsibility:
 
 ## Suite run
 
-- Command: `dotnet test Source/LordKuper.Common.Tests/LordKuper.Common.Tests.csproj -p:OutDir=D:/Projects/rimworld-common/.asd/tmp/005-test-recovery/` — exit 0.
+- Command: `dotnet test Source/LordKuper.Common.Tests/LordKuper.Common.Tests.csproj -p:OutDir=D:/Projects/rimworld-common/.asd/tmp/005-test-entry3/` — exit 0.
 - Scope: full
-- Scope evidence: Unfiltered run of the complete test project (1 test assembly) with isolated output. HEAD matched before and after the checks. The code, test, build configuration, and release paths had zero staged, unstaged, or untracked changes in both checks. The release DLL hash was unchanged.
+- Scope evidence: Unfiltered pre-strategy run of the complete test project. The coverage wrapper invokes that project. The code, test, build configuration, and release paths had zero staged, unstaged, or untracked changes before and after the run. The shipped DLL hash was unchanged.
 - Result: pass — 184 passed, 0 failed, 3 skipped, 187 total, exit 0.
-- Lint / build: pass — `dotnet format Source/LordKuper.Common.slnx --verify-no-changes --severity warn` (exit 0) and `dotnet build Source/LordKuper.Common.slnx -c Release -p:OutDir=D:/Projects/rimworld-common/.asd/tmp/005-release-recovery/` (exit 0, 0 warnings, 0 errors). The recovered `TestResults/jb-inspect.sarif` contains 0 errors and 0 warnings.
-- HEAD: 64713b78765e6c369a80c02f2d7378e55a3e45b5
+- Lint / build: pass — `dotnet format Source/LordKuper.Common.slnx --verify-no-changes --severity warn` (exit 0) and `dotnet build Source/LordKuper.Common.slnx -c Release -p:OutDir=D:/Projects/rimworld-common/.asd/tmp/005-release-entry3/` (exit 0, 0 warnings, 0 errors). ReSharper solution inspection with the verified build performed separately exited 0 and reported 0 errors and warnings.
+- HEAD: 80675e1259b51f29f7435ff3ef8cf72df6743000
 
 ### Coverage evidence
 
-- Command: `powershell -ExecutionPolicy Bypass -File scripts/coverage.ps1`
-- Result: pass — exit 0, 184 passed, 0 failed, 3 skipped. Generated `TestResults/coverage.altcover.xml` with 467 covered points out of 1082 and 621 visits.
-- Failure-path check: ran the same command with `RIMWORLD_DIR` pointing to a nonexistent scratch path. Exit 1 from `Coverage build failed (exit code 1).` after the MSBuild game-path error. The previously published report and pre-existing test output remained available. No `coverage-*` directory remained after either run.
-- Checked HEAD: 50085e0551f403c278cff160b5bdd73825328b79
+- Success: `powershell -ExecutionPolicy Bypass -File scripts/coverage.ps1` exited 0 with 184 passes and three existing skips. It produced a fresh Cobertura report with 467 covered points out of 1082 and 621 visits. The shipped DLL hash was unchanged and the temporary directory was removed.
+- Seeded cases: ran `powershell -ExecutionPolicy Bypass -File .asd/tmp/005-coverage-entry3/snapshot/scripts/coverage.ps1` against a Git archive of the code and script. The isolated copy started with the successful report. Only scratch settings and test inputs were changed.
+- Zero discovery: configured the nonmatching filter `FullyQualifiedName=LordKuper.Common.Tests.NonexistentCoverageProbe`. The current script stopped at VSTest with `Coverage test run failed (exit code 1).`. The previous script (`4973c1b^`) exited 0 and published a zero-line report.
+- Zero visits: configured the filter `FullyQualifiedName=LordKuper.Common.Tests.CoverageProbeTests.DoesNotTouchTheInstrumentedAssembly`, selecting one passing scratch fixture that only called AwesomeAssertions. VSTest passed and AltCover collected zero visits. The current script exited 1 with `AltCover produced no covered lines. The previous report was retained.`. The previous script exited 0 and published a zero-line report.
+- Both fixed-script failures preserved the byte-for-byte report and removed the temporary coverage directory. The old script also removed its temporary directory in both controls. Checked HEAD: `80675e1259b51f29f7435ff3ef8cf72df6743000`.
 
 ### In-game startup evidence
 
@@ -53,7 +55,6 @@ responsibility:
 - Matched the isolated mod DLL hash against the tracked `1.7/Assemblies/LordKuper.Common.dll`. The game logged the requested mod list, `LordKuper.Common: Initializing (v.1.7.0.0)...`, and `Texture cache cleanup`. Stopped the isolated game after observing startup. The profile generated its own configuration under scratch. Logs are at `.asd/tmp/005-headless/stdout.log` and `.asd/tmp/005-headless/stderr.log`.
 
 - Optional startup repeat: selected Vanilla Expanded Framework and Vanilla Skills Expanded alongside Harmony and the isolated library. RimWorld logged the expanded mod list and library initialization, then reached texture cache cleanup. See `.asd/tmp/005-headless/vse-stdout.log`.
-- Line delta: tests +0/−0 (net 0); other +5443/−275 (net 5168)
 
 ## Defects
 
