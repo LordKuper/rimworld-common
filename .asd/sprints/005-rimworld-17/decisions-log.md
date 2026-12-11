@@ -37,6 +37,3 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 ## Entries
 
 <!-- entries appended below this line -->
-
-- 2026-12-12 — cleanup checkpoint 37c0793
-- 2026-12-12 — cleanup: removed none; reverted none; verified n/a: no removals.
