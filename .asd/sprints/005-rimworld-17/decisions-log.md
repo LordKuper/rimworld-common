@@ -51,8 +51,10 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 - 2026-12-11 — impl-review wave-1/iter-01: finding 1 resolved by user-approved waiver; finding 2 routed to impl review-fix.
 - 2026-12-11 — route review-fix 2: escalated, dispatch HEAD 0e05674; risk change: cross-domain
 - 2026-12-11 — impl fix for wave-1/iter-01: findings resolved. Finding 1 has the scoped user waiver; finding 2 fixed in 4973c1b and requires tester verification of success and zero-discovery failure.
+- 2026-12-12 — reused full impacted suite at 80675e1259b51f29f7435ff3ef8cf72df6743000: only test-plan evidence changed since that run; 184 passed, 3 skipped.
 - 2026-12-11 — route D-1: escalated, dispatch HEAD aa41f6d; risk change: cross-domain
 - 2026-12-11 — reconstruction: landed D-1 in a347958 with test-plan status fixed in 50085e0; re-dispatched none. Full coverage validation returns to impl-test.
 - 2026-12-11 — impl test-fix: defects D-1 resolved
 - 2026-12-10 — impl-test: defects D-1 → impl test-fix (digest 215cbb79af736c2e1aa51035acc42114bc4d493890b257d4e47a432b7a6919b6)
 - 2026-12-10 — impl-test: impacted set green (184 passed, 3 skipped), 0/0 tests
+- 2026-12-11 — impl-test: impacted set green (184 passed, 3 skipped), 0/0 tests
