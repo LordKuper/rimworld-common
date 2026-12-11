@@ -29,12 +29,21 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "AltCover instrumentation failed (exit code $LASTEXITCODE)." }
 
     Write-Host '== test =='
-    dotnet test $project -c Release --no-build --output $bin --nologo --settings $settings
+    dotnet test $project -c Release --no-build --output $bin --nologo --settings $settings `
+        '--' RunConfiguration.TreatNoTestsAsError=true
     if ($LASTEXITCODE -ne 0) { throw "Coverage test run failed (exit code $LASTEXITCODE)." }
 
     Write-Host '== coverage =='
     altcover runner --collect -r $bin --cobertura $cobertura
     if ($LASTEXITCODE -ne 0) { throw "AltCover collection failed (exit code $LASTEXITCODE)." }
+
+    [xml]$coverage = Get-Content -LiteralPath $cobertura -Raw
+    $coveredLines = 0
+    if ($coverage.DocumentElement.Name -cne 'coverage' -or
+        -not [int]::TryParse($coverage.DocumentElement.GetAttribute('lines-covered'), [ref]$coveredLines) -or
+        $coveredLines -le 0) {
+        throw 'AltCover produced no covered lines. The previous report was retained.'
+    }
 
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $report) | Out-Null
     Move-Item -LiteralPath $cobertura -Destination $report -Force
