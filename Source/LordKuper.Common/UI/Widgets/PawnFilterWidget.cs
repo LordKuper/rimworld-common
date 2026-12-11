@@ -79,7 +79,7 @@ public static class PawnFilterWidget
     private static float DoPawnCapacitiesSection(Rect rect, PawnFilter pawnFilter, int inputId,
         ref bool filterChanged, out Rect remRect)
     {
-        if (pawnFilter == null) throw new ArgumentNullException(nameof(pawnFilter));
+        ArgumentNullException.ThrowIfNull(pawnFilter);
         var y = 0f;
         if (pawnFilter.TriStateMode)
         {
@@ -130,8 +130,10 @@ public static class PawnFilterWidget
 
         var existingDefNames = new HashSet<string>(limits.Count, StringComparer.OrdinalIgnoreCase);
         foreach (var l in limits)
+        {
             if (l.DefName != null)
                 existingDefNames.Add(l.DefName);
+        }
         var canAdd = false;
         foreach (var def in DefDatabase<PawnCapacityDef>.AllDefsListForReading)
         {
@@ -212,7 +214,7 @@ public static class PawnFilterWidget
         int? pawnSkillInputId, int? pawnStatInputId, int? pawnCapacityInputId,
         Action? filterChangedAction, out Rect remRect)
     {
-        if (pawnFilter == null) throw new ArgumentNullException(nameof(pawnFilter));
+        ArgumentNullException.ThrowIfNull(pawnFilter);
         remRect = rect;
         var y = 0f;
         var filterChanged = false;
@@ -330,7 +332,7 @@ public static class PawnFilterWidget
     private static float DoPawnHealthStatesSection(Rect rect, PawnFilter pawnFilter,
         ref bool filterChanged, out Rect remRect)
     {
-        if (pawnFilter == null) throw new ArgumentNullException(nameof(pawnFilter));
+        ArgumentNullException.ThrowIfNull(pawnFilter);
         var y = 0f;
         bool enabled;
         if (pawnFilter.TriStateMode)
@@ -419,7 +421,7 @@ public static class PawnFilterWidget
     private static float DoPawnPrimaryWeaponTypesSection(Rect rect, PawnFilter pawnFilter,
         ref bool filterChanged, out Rect remRect)
     {
-        if (pawnFilter == null) throw new ArgumentNullException(nameof(pawnFilter));
+        ArgumentNullException.ThrowIfNull(pawnFilter);
         var y = 0f;
         bool enabled;
         if (pawnFilter.TriStateMode)
@@ -499,7 +501,7 @@ public static class PawnFilterWidget
     private static float DoPawnSkillsSection(Rect rect, PawnFilter pawnFilter, int inputId,
         ref bool filterChanged, out Rect remRect)
     {
-        if (pawnFilter == null) throw new ArgumentNullException(nameof(pawnFilter));
+        ArgumentNullException.ThrowIfNull(pawnFilter);
         var y = 0f;
         if (pawnFilter.TriStateMode)
         {
@@ -554,8 +556,10 @@ public static class PawnFilterWidget
             var existingDefNames =
                 new HashSet<string>(limits.Count, StringComparer.OrdinalIgnoreCase);
             foreach (var limit in limits)
+            {
                 if (limit.DefName != null)
                     existingDefNames.Add(limit.DefName);
+            }
             var canAdd = false;
             foreach (var def in DefDatabase<SkillDef>.AllDefsListForReading)
             {
@@ -617,7 +621,7 @@ public static class PawnFilterWidget
     private static float DoPawnStatsSection(Rect rect, PawnFilter pawnFilter, int inputId,
         ref bool filterChanged, out Rect remRect)
     {
-        if (pawnFilter == null) throw new ArgumentNullException(nameof(pawnFilter));
+        ArgumentNullException.ThrowIfNull(pawnFilter);
         var y = 0f;
         if (pawnFilter.TriStateMode)
         {
@@ -695,8 +699,10 @@ public static class PawnFilterWidget
         var statDefNamesSet =
             new HashSet<string>(statLimits.Count, StringComparer.OrdinalIgnoreCase);
         foreach (var l in statLimits)
+        {
             if (l.DefName != null)
                 statDefNamesSet.Add(l.DefName);
+        }
         var canAdd = false;
         var statsByCategory = StatHelper.GetStatsByCategory(StatCategory.Pawn);
         foreach (var def in statsByCategory)
@@ -757,7 +763,7 @@ public static class PawnFilterWidget
     private static float DoPawnTraitsSection(Rect rect, PawnFilter pawnFilter,
         ref bool filterChanged, out Rect remRect)
     {
-        if (pawnFilter == null) throw new ArgumentNullException(nameof(pawnFilter));
+        ArgumentNullException.ThrowIfNull(pawnFilter);
         var y = 0f;
         if (pawnFilter.TriStateMode)
         {
@@ -815,8 +821,10 @@ public static class PawnFilterWidget
             var traitDefNames =
                 new HashSet<string>(traitLimits.Count, StringComparer.OrdinalIgnoreCase);
             foreach (var limit in traitLimits)
+            {
                 if (limit.DefName != null)
                     traitDefNames.Add(limit.DefName);
+            }
             var canAdd = false;
             foreach (var def in DefDatabase<TraitDef>.AllDefsListForReading)
             {
@@ -874,7 +882,7 @@ public static class PawnFilterWidget
     private static float DoPawnTypesSection(Rect rect, PawnFilter pawnFilter,
         ref bool filterChanged, out Rect remRect)
     {
-        if (pawnFilter == null) throw new ArgumentNullException(nameof(pawnFilter));
+        ArgumentNullException.ThrowIfNull(pawnFilter);
         var y = 0f;
         bool enabled;
         if (pawnFilter.TriStateMode)
@@ -901,8 +909,10 @@ public static class PawnFilterWidget
         {
             var count = 0;
             foreach (var pt in AllPawnTypes)
+            {
                 if (!pawnFilter.ForbiddenPawnTypes.Contains(pt))
                     count++;
+            }
             if (count != 0)
             {
                 var rects = Layout.GetGridRects(remRect, DefaultSelectorWidthMin,
@@ -952,7 +962,7 @@ public static class PawnFilterWidget
     private static float DoWorkCapacitiesSection(Rect rect, PawnFilter pawnFilter,
         ref bool filterChanged, out Rect remRect)
     {
-        if (pawnFilter == null) throw new ArgumentNullException(nameof(pawnFilter));
+        ArgumentNullException.ThrowIfNull(pawnFilter);
         var y = 0f;
         if (pawnFilter.TriStateMode)
         {
@@ -978,11 +988,13 @@ public static class PawnFilterWidget
             var count = pawnFilter.WorkCapacityLimits.Count;
             var canAdd = false;
             foreach (var wt in AllWorkCapacities)
+            {
                 if (!pawnFilter.WorkCapacityLimits.ContainsKey(wt))
                 {
                     canAdd = true;
                     break;
                 }
+            }
 
             var rects = Layout.GetGridRects(remRect, DefaultSelectorWidthMin,
                 Layout.ElementGapSmall, Layout.RowHeight, Layout.ElementGapSmall,
@@ -1020,6 +1032,7 @@ public static class PawnFilterWidget
                 {
                     var options = new List<FloatMenuOption>();
                     foreach (var wt in AllWorkCapacities)
+                    {
                         if (!pawnFilter.WorkCapacityLimits.ContainsKey(wt))
                         {
                             var label = wt.LabelTranslated();
@@ -1029,6 +1042,7 @@ public static class PawnFilterWidget
                                 added = true;
                             }));
                         }
+                    }
 
                     options.Sort((a, b) =>
                         string.Compare(a.Label, b.Label, StringComparison.CurrentCulture));
@@ -1063,7 +1077,7 @@ public static class PawnFilterWidget
     private static float DoWorkPassionsSection(Rect rect, PawnFilter pawnFilter,
         ref bool filterChanged, out Rect remRect)
     {
-        if (pawnFilter == null) throw new ArgumentNullException(nameof(pawnFilter));
+        ArgumentNullException.ThrowIfNull(pawnFilter);
         var y = 0f;
         if (pawnFilter.TriStateMode)
         {

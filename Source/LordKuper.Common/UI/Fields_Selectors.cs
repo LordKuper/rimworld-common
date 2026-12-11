@@ -61,11 +61,14 @@ public static partial class Fields
     private static void DoSelector<T>(Rect rect, T value, IReadOnlyCollection<T> options,
         Func<T, string> getLabelAction, Func<T, string>? getTooltipAction, Action<T> selectAction)
     {
-        if (options == null) throw new ArgumentNullException(nameof(options));
-        if (getLabelAction == null) throw new ArgumentNullException(nameof(getLabelAction));
-        if (selectAction == null) throw new ArgumentNullException(nameof(selectAction));
+        ArgumentNullException.ThrowIfNull(options);
+        ArgumentNullException.ThrowIfNull(getLabelAction);
+        ArgumentNullException.ThrowIfNull(selectAction);
         var optionList = new List<FloatMenuOption>(options.Count);
-        foreach (var o in options) optionList.Add(new FloatMenuOption(getLabelAction(o), () => { selectAction(o); }));
+        foreach (var o in options)
+        {
+            optionList.Add(new FloatMenuOption(getLabelAction(o), () => { selectAction(o); }));
+        }
         Buttons.DoActionButton(rect, getLabelAction(value),
             () => { Find.WindowStack.Add(new FloatMenu(optionList)); },
             getTooltipAction?.Invoke(value), optionList.Count > 0);

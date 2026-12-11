@@ -1,8 +1,8 @@
 # commands.yaml — machine-only SSoT for project build/test/run commands
 # read by Backend Dev, Test Engineer, and review agents
 #
-# .NET Framework (net472) RimWorld mod library. Building requires the
-# RimWorldManagedDir env var / MSBuild property pointing at RimWorld's Managed dir.
+# .NET 10 RimWorld mod library. Building requires RIMWORLD_DIR or the
+# RimWorldDir MSBuild property pointing at the RimWorld 1.7 installation root.
 
 test: "dotnet test Source\\LordKuper.Common.Tests\\LordKuper.Common.Tests.csproj"
 lint: "dotnet format Source\\LordKuper.Common.slnx --verify-no-changes --severity warn"
@@ -15,8 +15,8 @@ custom:
   # --toolset-path pins jb to the .NET SDK MSBuild. Without it jb auto-selects the VS BuildTools
   # full-framework MSBuild, which cannot resolve the Microsoft.NET.SDK.WorkloadAutoImportPropsLocator
   # SDK from the .NET SDK and fails with MSB4236. Update the SDK version in the path on SDK upgrade.
-  jb-cleanup:       "jb cleanupcode Source\\LordKuper.Common.slnx --toolset-path=\"C:\\Program Files\\dotnet\\sdk\\10.0.300\\MSBuild.dll\""
-  jb-inspect:       "jb inspectcode Source\\LordKuper.Common.slnx -o=\".\\TestResults\\jb-inspect.sarif\" --build --toolset-path=\"C:\\Program Files\\dotnet\\sdk\\10.0.300\\MSBuild.dll\""
+  jb-cleanup:       "jb cleanupcode Source\\LordKuper.Common.slnx --toolset-path=\"C:\\Program Files\\dotnet\\sdk\\10.0.405\\MSBuild.dll\""
+  jb-inspect:       "jb inspectcode Source\\LordKuper.Common.slnx -o=\".\\TestResults\\jb-inspect.sarif\" --build --toolset-path=\"C:\\Program Files\\dotnet\\sdk\\10.0.405\\MSBuild.dll\""
 
   # Coverage for LordKuper.Common via AltCover (altcover.global tool required; RIMWORLD_DIR must be set).
   # Measures only the LordKuper.Common assembly, excluding UI + game-bound types (Resources, *WeaponStats,

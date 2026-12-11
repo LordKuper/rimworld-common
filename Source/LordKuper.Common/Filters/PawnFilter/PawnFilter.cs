@@ -172,8 +172,8 @@ public class PawnFilter : IExposable
     /// </exception>
     public static PawnFilter Combine(PawnFilter main, PawnFilter fallback)
     {
-        if (main == null) throw new ArgumentNullException(nameof(main));
-        if (fallback == null) throw new ArgumentNullException(nameof(fallback));
+        ArgumentNullException.ThrowIfNull(main);
+        ArgumentNullException.ThrowIfNull(fallback);
         var combined = new PawnFilter { TriStateMode = false };
         CombinePawnTypes(combined, main, fallback);
         CombinePawnHealthStates(combined, main, fallback);
@@ -341,7 +341,7 @@ public class PawnFilter : IExposable
     /// <returns>A set of filtered pawns.</returns>
     public HashSet<Pawn> GetFilteredPawns(IEnumerable<Map> maps, WorkTypeDef? workType)
     {
-        if (maps == null) throw new ArgumentNullException(nameof(maps));
+        ArgumentNullException.ThrowIfNull(maps);
         var pawns = new HashSet<Pawn>();
         foreach (var map in maps)
         {
@@ -517,7 +517,7 @@ public class PawnFilter : IExposable
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="pawn" /> is <see langword="null" />.</exception>
     public bool SatisfiesFilter(Pawn pawn, WorkTypeDef? workType)
     {
-        if (pawn == null) throw new ArgumentNullException(nameof(pawn));
+        ArgumentNullException.ThrowIfNull(pawn);
         if (FilterPawnTypes == true)
         {
             var pawnType = PawnHelper.GetPawnType(pawn);
@@ -631,11 +631,13 @@ public class PawnFilter : IExposable
         {
             var satisfied = true;
             foreach (var limit in WorkCapacityLimits)
+            {
                 if (pawn.WorkTagIsDisabled(limit.Key) == limit.Value)
                 {
                     satisfied = false;
                     break;
                 }
+            }
 
             if (!satisfied)
             {

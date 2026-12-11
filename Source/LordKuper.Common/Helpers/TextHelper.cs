@@ -24,7 +24,7 @@ public static class TextHelper
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="sb" /> is <c>null</c>.</exception>
     private static void AppendIndentation(this StringBuilder sb, int indentationLevel)
     {
-        if (sb == null) throw new ArgumentNullException(nameof(sb));
+        ArgumentNullException.ThrowIfNull(sb);
         if (indentationLevel <= 0) return;
         sb.Append(' ', IndentSize * indentationLevel);
     }
@@ -40,7 +40,7 @@ public static class TextHelper
     /// </exception>
     public static void AppendIndented(this StringBuilder sb, string text, int indentationLevel)
     {
-        if (sb == null) throw new ArgumentNullException(nameof(sb));
+        ArgumentNullException.ThrowIfNull(sb);
         if (text.NullOrEmpty()) throw new ArgumentNullException(nameof(text));
         sb.AppendIndentation(indentationLevel);
         sb.Append(text);
@@ -58,7 +58,7 @@ public static class TextHelper
     /// </exception>
     public static void AppendLineIndented(this StringBuilder sb, string text, int indentationLevel)
     {
-        if (sb == null) throw new ArgumentNullException(nameof(sb));
+        ArgumentNullException.ThrowIfNull(sb);
         if (text.NullOrEmpty()) throw new ArgumentNullException(nameof(text));
         sb.AppendIndentation(indentationLevel);
         sb.AppendLine(text);

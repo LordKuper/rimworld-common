@@ -117,8 +117,7 @@ public static class StatHelper
     internal static StatDef? GetStatDef(string? defName)
     {
         if (string.IsNullOrEmpty(defName)) return null;
-        // After IsNullOrEmpty returns false, defName is a non-empty, non-null string.
-        _statDefsByName.TryGetValue(defName!.ToLowerInvariant(), out var result);
+        _statDefsByName.TryGetValue(defName.ToLowerInvariant(), out var result);
         return result;
     }
 
@@ -130,8 +129,8 @@ public static class StatHelper
     /// <returns>The stat value for the specified thing.</returns>
     public static float GetStatValue(Thing thing, StatDef statDef)
     {
-        if (thing == null) throw new ArgumentNullException(nameof(thing));
-        if (statDef == null) throw new ArgumentNullException(nameof(statDef));
+        ArgumentNullException.ThrowIfNull(thing);
+        ArgumentNullException.ThrowIfNull(statDef);
         try
         {
             var offset = 0f;
@@ -163,8 +162,8 @@ public static class StatHelper
     /// <returns>The stat value for the specified thing definition.</returns>
     private static float GetStatValue(ThingDef def, StatDef statDef)
     {
-        if (def == null) throw new ArgumentNullException(nameof(def));
-        if (statDef == null) throw new ArgumentNullException(nameof(statDef));
+        ArgumentNullException.ThrowIfNull(def);
+        ArgumentNullException.ThrowIfNull(statDef);
         try
         {
             var baseValue = 0f;
@@ -205,8 +204,8 @@ public static class StatHelper
     /// <returns>The deviation from the default base value.</returns>
     public static float GetStatValueDeviation(ThingDef def, StatDef statDef)
     {
-        if (def == null) throw new ArgumentNullException(nameof(def));
-        if (statDef == null) throw new ArgumentNullException(nameof(statDef));
+        ArgumentNullException.ThrowIfNull(def);
+        ArgumentNullException.ThrowIfNull(statDef);
         return GetStatValue(def, statDef) - statDef.defaultBaseValue;
     }
 
@@ -218,8 +217,8 @@ public static class StatHelper
     /// <returns>The deviation from the default base value.</returns>
     public static float GetStatValueDeviation(Thing thing, StatDef statDef)
     {
-        if (thing == null) throw new ArgumentNullException(nameof(thing));
-        if (statDef == null) throw new ArgumentNullException(nameof(statDef));
+        ArgumentNullException.ThrowIfNull(thing);
+        ArgumentNullException.ThrowIfNull(statDef);
         return GetStatValue(thing, statDef) - statDef.defaultBaseValue;
     }
 
@@ -279,7 +278,7 @@ public static class StatHelper
     /// </summary>
     private static void InitializeDefaultStats()
     {
-        IReadOnlyList<StatDef> defs;
+        IReadOnlyList<StatDef?> defs;
         try
         {
             defs = DefProvider.Current.AllDefsListForReading<StatDef>();

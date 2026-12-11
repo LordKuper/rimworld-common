@@ -261,8 +261,10 @@ public class WorkTypeThingRule : IExposable
             return;
         foreach (var kvp in defaultStatWeights.Where(kvp =>
                      !_statWeights.ContainsKey(kvp.Key.defName)))
+        {
             _statWeights.Add(kvp.Key.defName,
                 new StatWeight(kvp.Key, kvp.Value.Weight, kvp.Value.Protected));
+        }
     }
 
     /// <summary>
@@ -277,7 +279,7 @@ public class WorkTypeThingRule : IExposable
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="statDef" /> is <see langword="null" />.</exception>
     public void SetStatWeight(StatDef statDef, float weight, bool? isProtected = null)
     {
-        if (statDef == null) throw new ArgumentNullException(nameof(statDef));
+        ArgumentNullException.ThrowIfNull(statDef);
         if (!_statWeights.TryGetValue(statDef.defName, out var statWeight))
         {
             statWeight = new StatWeight(statDef, false);

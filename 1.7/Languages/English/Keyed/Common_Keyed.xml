@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<LanguageData>
+	<LordKuper.Common.Stats.LK_MeleeWeapons_ArmorPenetration.Label>Average armor penetration</LordKuper.Common.Stats.LK_MeleeWeapons_ArmorPenetration.Label>
+	<LordKuper.Common.Stats.LK_MeleeWeapons_ArmorPenetration.Description>The average amount of armor weapon will ignore each time it hits the target</LordKuper.Common.Stats.LK_MeleeWeapons_ArmorPenetration.Description>
+	<LordKuper.Common.Stats.LK_MeleeWeapons_DpsSharp.Label>DPS (Sharp)</LordKuper.Common.Stats.LK_MeleeWeapons_DpsSharp.Label>
+	<LordKuper.Common.Stats.LK_MeleeWeapons_DpsSharp.Description>Average sharp damage per second</LordKuper.Common.Stats.LK_MeleeWeapons_DpsSharp.Description>
+	<LordKuper.Common.Stats.LK_MeleeWeapons_DpsBlunt.Label>DPS (Blunt)</LordKuper.Common.Stats.LK_MeleeWeapons_DpsBlunt.Label>
+	<LordKuper.Common.Stats.LK_MeleeWeapons_DpsBlunt.Description>Average blunt damage per second</LordKuper.Common.Stats.LK_MeleeWeapons_DpsBlunt.Description>
+	<LordKuper.Common.Stats.LK_MeleeWeapons_TechLevel.Label>Tech level</LordKuper.Common.Stats.LK_MeleeWeapons_TechLevel.Label>
+	<LordKuper.Common.Stats.LK_MeleeWeapons_TechLevel.Description>Weapon's tech level</LordKuper.Common.Stats.LK_MeleeWeapons_TechLevel.Description>
+	<LordKuper.Common.Stats.LK_RangedWeapons_Dpsa.Label>Average DPSA</LordKuper.Common.Stats.LK_RangedWeapons_Dpsa.Label>
+	<LordKuper.Common.Stats.LK_RangedWeapons_Dpsa.Description>Average damage per second adjusted for weapon accuracy</LordKuper.Common.Stats.LK_RangedWeapons_Dpsa.Description>
+	<LordKuper.Common.Stats.LK_RangedWeapons_DpsaClose.Label>DPSA (close)</LordKuper.Common.Stats.LK_RangedWeapons_DpsaClose.Label>
+	<LordKuper.Common.Stats.LK_RangedWeapons_DpsaClose.Description>Close range damage per second adjusted for weapon accuracy</LordKuper.Common.Stats.LK_RangedWeapons_DpsaClose.Description>
+	<LordKuper.Common.Stats.LK_RangedWeapons_DpsaShort.Label>DPSA (short)</LordKuper.Common.Stats.LK_RangedWeapons_DpsaShort.Label>
+	<LordKuper.Common.Stats.LK_RangedWeapons_DpsaShort.Description>Short range damage per second adjusted for weapon accuracy</LordKuper.Common.Stats.LK_RangedWeapons_DpsaShort.Description>
+	<LordKuper.Common.Stats.LK_RangedWeapons_DpsaMedium.Label>DPSA (medium)</LordKuper.Common.Stats.LK_RangedWeapons_DpsaMedium.Label>
+	<LordKuper.Common.Stats.LK_RangedWeapons_DpsaMedium.Description>Medium range damage per second adjusted for weapon accuracy</LordKuper.Common.Stats.LK_RangedWeapons_DpsaMedium.Description>
+	<LordKuper.Common.Stats.LK_RangedWeapons_DpsaLong.Label>DPSA (long)</LordKuper.Common.Stats.LK_RangedWeapons_DpsaLong.Label>
+	<LordKuper.Common.Stats.LK_RangedWeapons_DpsaLong.Description>Long range damage per second adjusted for weapon accuracy</LordKuper.Common.Stats.LK_RangedWeapons_DpsaLong.Description>
+	<LordKuper.Common.Stats.LK_RangedWeapons_Damage.Label>Damage</LordKuper.Common.Stats.LK_RangedWeapons_Damage.Label>
+	<LordKuper.Common.Stats.LK_RangedWeapons_Damage.Description>The amount of damage weapon deals in a single hit</LordKuper.Common.Stats.LK_RangedWeapons_Damage.Description>
+	<LordKuper.Common.Stats.LK_RangedWeapons_Range.Label>Range</LordKuper.Common.Stats.LK_RangedWeapons_Range.Label>
+	<LordKuper.Common.Stats.LK_RangedWeapons_Range.Description>The maximum range of a weapon</LordKuper.Common.Stats.LK_RangedWeapons_Range.Description>
+	<LordKuper.Common.Stats.LK_RangedWeapons_Warmup.Label>Warmup</LordKuper.Common.Stats.LK_RangedWeapons_Warmup.Label>
+	<LordKuper.Common.Stats.LK_RangedWeapons_Warmup.Description>How much time passes between when a ranged attack begins aiming and when it fires</LordKuper.Common.Stats.LK_RangedWeapons_Warmup.Description>
+	<LordKuper.Common.Stats.LK_RangedWeapons_BurstShotCount.Label>Burst shot count</LordKuper.Common.Stats.LK_RangedWeapons_BurstShotCount.Label>
+	<LordKuper.Common.Stats.LK_RangedWeapons_BurstShotCount.Description>The amount of shots weapon fires in each burst</LordKuper.Common.Stats.LK_RangedWeapons_BurstShotCount.Description>
+	<LordKuper.Common.Stats.LK_RangedWeapons_TicksBetweenBurstShots.Label>Ticks between burst shots</LordKuper.Common.Stats.LK_RangedWeapons_TicksBetweenBurstShots.Label>
+	<LordKuper.Common.Stats.LK_RangedWeapons_TicksBetweenBurstShots.Description>How much game ticks passes between burst shots</LordKuper.Common.Stats.LK_RangedWeapons_TicksBetweenBurstShots.Description>
+	<LordKuper.Common.Stats.LK_RangedWeapons_ArmorPenetration.Label>Average armor penetration</LordKuper.Common.Stats.LK_RangedWeapons_ArmorPenetration.Label>
+	<LordKuper.Common.Stats.LK_RangedWeapons_ArmorPenetration.Description>The average amount of armor weapon will ignore each time it hits the target</LordKuper.Common.Stats.LK_RangedWeapons_ArmorPenetration.Description>
+	<LordKuper.Common.Stats.LK_RangedWeapons_StoppingPower.Label>Stopping power</LordKuper.Common.Stats.LK_RangedWeapons_StoppingPower.Label>
+	<LordKuper.Common.Stats.LK_RangedWeapons_StoppingPower.Description>Hits from a weapon will stagger targets, slowing their movement for several seconds</LordKuper.Common.Stats.LK_RangedWeapons_StoppingPower.Description>
+	<LordKuper.Common.Stats.LK_RangedWeapons_TechLevel.Label>Tech level</LordKuper.Common.Stats.LK_RangedWeapons_TechLevel.Label>
+	<LordKuper.Common.Stats.LK_RangedWeapons_TechLevel.Description>Weapon's tech level</LordKuper.Common.Stats.LK_RangedWeapons_TechLevel.Description>
+	<LordKuper.Common.Stats.LK_Tools_WorkType.Label>Work type related stats</LordKuper.Common.Stats.LK_Tools_WorkType.Label>
+	<LordKuper.Common.Stats.LK_Tools_WorkType.Description>Item stats that affect performance according to work type rules</LordKuper.Common.Stats.LK_Tools_WorkType.Description>
+	<LordKuper.Common.Stats.LK_Tools_TechLevel.Label>Tech level</LordKuper.Common.Stats.LK_Tools_TechLevel.Label>
+	<LordKuper.Common.Stats.LK_Tools_TechLevel.Description>Tool's tech level</LordKuper.Common.Stats.LK_Tools_TechLevel.Description>
+	<LordKuper.Common.PawnType.Undefined.Label>Undefined</LordKuper.Common.PawnType.Undefined.Label>
+	<LordKuper.Common.PawnType.Colonist.Label>Colonist</LordKuper.Common.PawnType.Colonist.Label>
+	<LordKuper.Common.PawnType.Guest.Label>Guest</LordKuper.Common.PawnType.Guest.Label>
+	<LordKuper.Common.PawnType.Prisoner.Label>Prisoner</LordKuper.Common.PawnType.Prisoner.Label>
+	<LordKuper.Common.PawnType.Slave.Label>Slave</LordKuper.Common.PawnType.Slave.Label>
+	<LordKuper.Common.PawnType.Animal.Label>Animal</LordKuper.Common.PawnType.Animal.Label>
+	<LordKuper.Common.PawnHealthState.Healthy.Label>Healthy</LordKuper.Common.PawnHealthState.Healthy.Label>
+	<LordKuper.Common.PawnHealthState.Healthy.Tooltip>Pawns with no current health issues.</LordKuper.Common.PawnHealthState.Healthy.Tooltip>
+	<LordKuper.Common.PawnHealthState.Resting.Label>Resting</LordKuper.Common.PawnHealthState.Resting.Label>
+	<LordKuper.Common.PawnHealthState.Resting.Tooltip>Pawns that need bed rest to recover.</LordKuper.Common.PawnHealthState.Resting.Tooltip>
+	<LordKuper.Common.PawnHealthState.NeedsTending.Label>Needs tending</LordKuper.Common.PawnHealthState.NeedsTending.Label>
+	<LordKuper.Common.PawnHealthState.NeedsTending.Tooltip>Pawns with injuries or illnesses requiring medical attention.</LordKuper.Common.PawnHealthState.NeedsTending.Tooltip>
+	<LordKuper.Common.PawnHealthState.Downed.Label>Downed</LordKuper.Common.PawnHealthState.Downed.Label>
+	<LordKuper.Common.PawnHealthState.Downed.Tooltip>Pawns that are unconscious and unable to move.</LordKuper.Common.PawnHealthState.Downed.Tooltip>
+	<LordKuper.Common.PawnHealthState.Mental.Label>Mental</LordKuper.Common.PawnHealthState.Mental.Label>
+	<LordKuper.Common.PawnHealthState.Mental.Tooltip>Pawns in a state of mental breakdown.</LordKuper.Common.PawnHealthState.Mental.Tooltip>
+	<LordKuper.Common.PawnHealthState.Dead.Label>Dead</LordKuper.Common.PawnHealthState.Dead.Label>
+	<LordKuper.Common.PawnHealthState.Dead.Tooltip>Dead pawns.</LordKuper.Common.PawnHealthState.Dead.Tooltip>
+	<LordKuper.Common.PawnPrimaryWeaponType.None.Label>None</LordKuper.Common.PawnPrimaryWeaponType.None.Label>
+	<LordKuper.Common.PawnPrimaryWeaponType.None.Tooltip>Pawns with no primary weapon equipped.</LordKuper.Common.PawnPrimaryWeaponType.None.Tooltip>
+	<LordKuper.Common.PawnPrimaryWeaponType.Melee.Label>Melee</LordKuper.Common.PawnPrimaryWeaponType.Melee.Label>
+	<LordKuper.Common.PawnPrimaryWeaponType.Melee.Tooltip>Pawns with melee primary weapon equipped.</LordKuper.Common.PawnPrimaryWeaponType.Melee.Tooltip>
+	<LordKuper.Common.PawnPrimaryWeaponType.Ranged.Label>Ranged</LordKuper.Common.PawnPrimaryWeaponType.Ranged.Label>
+	<LordKuper.Common.PawnPrimaryWeaponType.Ranged.Tooltip>Pawns with ranged primary weapon equipped.</LordKuper.Common.PawnPrimaryWeaponType.Ranged.Tooltip>
+	<LordKuper.Common.PawnPrimaryWeaponType.Undefined.Label>Other</LordKuper.Common.PawnPrimaryWeaponType.Undefined.Label>
+	<LordKuper.Common.PawnPrimaryWeaponType.Undefined.Tooltip>Pawns with other primary weapon type equipped.</LordKuper.Common.PawnPrimaryWeaponType.Undefined.Tooltip>
+	<LordKuper.Common.Passions.LearnRateFactorDescription>Learning rate factor: {0:N2}</LordKuper.Common.Passions.LearnRateFactorDescription>
+	<LordKuper.Common.Passions.ForgetRateFactorDescription>Forgetting rate factor: {0:N2}</LordKuper.Common.Passions.ForgetRateFactorDescription>
+	<LordKuper.Common.Actions.Add>Add</LordKuper.Common.Actions.Add>
+	<LordKuper.Common.Actions.Edit>Edit</LordKuper.Common.Actions.Edit>
+	<LordKuper.Common.Actions.Delete>Delete</LordKuper.Common.Actions.Delete>
+	<LordKuper.Common.Actions.Reset>Reset</LordKuper.Common.Actions.Reset>
+	<LordKuper.Common.Actions.Refresh>Refresh</LordKuper.Common.Actions.Refresh>
+	<LordKuper.Common.Actions.Select>Select…</LordKuper.Common.Actions.Select>
+	<LordKuper.Common.WorkTypeThingRuleWidget.NoRuleSelected>Select work type using the button above.</LordKuper.Common.WorkTypeThingRuleWidget.NoRuleSelected>
+	<LordKuper.Common.WorkTypeThingRuleWidget.StatWeightsLabel>Stat weights</LordKuper.Common.WorkTypeThingRuleWidget.StatWeightsLabel>
+	<LordKuper.Common.WorkTypeThingRuleWidget.StatWeightsTooltip>The weights of stats used to calculate the score of a particular thing.\nA higher stat weight means that a thing with a higher value for that stat will have more score points.</LordKuper.Common.WorkTypeThingRuleWidget.StatWeightsTooltip>
+	<LordKuper.Common.WorkTypeThingRuleWidget.AvailableItemsLabel>Available items</LordKuper.Common.WorkTypeThingRuleWidget.AvailableItemsLabel>
+	<LordKuper.Common.WorkTypeThingRuleWidget.AvailableItemsTooltip>An enumeration of items that have at least one of the stats listed above, sorted in score descending order.</LordKuper.Common.WorkTypeThingRuleWidget.AvailableItemsTooltip>
+	<LordKuper.Common.PawnFilter.IgnoreFilter>Ignored</LordKuper.Common.PawnFilter.IgnoreFilter>
+	<LordKuper.Common.PawnFilter.UndefinedFilterTooltip>The settings from the default rule will be used.</LordKuper.Common.PawnFilter.UndefinedFilterTooltip>
+	<LordKuper.Common.PawnFilter.FilterPawnTypesOnTooltip>Pawns will be filtered by their types.</LordKuper.Common.PawnFilter.FilterPawnTypesOnTooltip>
+	<LordKuper.Common.PawnFilter.FilterPawnTypesOffTooltip>Pawns' types will be ignored.</LordKuper.Common.PawnFilter.FilterPawnTypesOffTooltip>
+	<LordKuper.Common.PawnFilter.AllowedPawnTypesLabel>Pawn types</LordKuper.Common.PawnFilter.AllowedPawnTypesLabel>
+	<LordKuper.Common.PawnFilter.AllowedPawnTypesTooltip>Only pawns of those types that are enabled in this section will be selected.</LordKuper.Common.PawnFilter.AllowedPawnTypesTooltip>
+	<LordKuper.Common.PawnFilter.FilterPawnHealthStatesOnTooltip>Pawns will be filtered by their health states.</LordKuper.Common.PawnFilter.FilterPawnHealthStatesOnTooltip>
+	<LordKuper.Common.PawnFilter.FilterPawnHealthStatesOffTooltip>Pawns' health states will be ignored.</LordKuper.Common.PawnFilter.FilterPawnHealthStatesOffTooltip>
+	<LordKuper.Common.PawnFilter.AllowedPawnHealthStatesLabel>Pawn health states</LordKuper.Common.PawnFilter.AllowedPawnHealthStatesLabel>
+	<LordKuper.Common.PawnFilter.AllowedPawnHealthStatesTooltip>Only pawns in health states that are enabled in this section will be selected.</LordKuper.Common.PawnFilter.AllowedPawnHealthStatesTooltip>
+	<LordKuper.Common.PawnFilter.FilterWorkPassionsOnTooltip>Pawns will be filtered by their passion for work types.</LordKuper.Common.PawnFilter.FilterWorkPassionsOnTooltip>
+	<LordKuper.Common.PawnFilter.FilterWorkPassionsOffTooltip>Pawns' passions will be ignored.</LordKuper.Common.PawnFilter.FilterWorkPassionsOffTooltip>
+	<LordKuper.Common.PawnFilter.AllowedWorkPassionsLabel>Work passions</LordKuper.Common.PawnFilter.AllowedWorkPassionsLabel>
+	<LordKuper.Common.PawnFilter.AllowedWorkPassionsTooltip>Only pawns with passion values that are enabled in this section will be selected.</LordKuper.Common.PawnFilter.AllowedWorkPassionsTooltip>
+	<LordKuper.Common.PawnFilter.FilterPawnTraitsOnTooltip>Pawns will be filtered by their traits.</LordKuper.Common.PawnFilter.FilterPawnTraitsOnTooltip>
+	<LordKuper.Common.PawnFilter.FilterPawnTraitsOffTooltip>Pawns' traits will be ignored.</LordKuper.Common.PawnFilter.FilterPawnTraitsOffTooltip>
+	<LordKuper.Common.PawnFilter.PawnTraitLimitsLabel>Pawn traits</LordKuper.Common.PawnFilter.PawnTraitLimitsLabel>
+	<LordKuper.Common.PawnFilter.PawnTraitLimitsTooltip>Only pawns that have any of the enabled traits and none of the disabled traits will be selected. Traits not added in this section will be ignored.</LordKuper.Common.PawnFilter.PawnTraitLimitsTooltip>
+	<LordKuper.Common.PawnFilter.FilterPawnCapacitiesOnTooltip>Pawns will be filtered by their capacities.</LordKuper.Common.PawnFilter.FilterPawnCapacitiesOnTooltip>
+	<LordKuper.Common.PawnFilter.FilterPawnCapacitiesOffTooltip>Pawns' capacities will be ignored.</LordKuper.Common.PawnFilter.FilterPawnCapacitiesOffTooltip>
+	<LordKuper.Common.PawnFilter.PawnCapacityLimitsLabel>Pawn capacities</LordKuper.Common.PawnFilter.PawnCapacityLimitsLabel>
+	<LordKuper.Common.PawnFilter.PawnCapacityLimitsTooltip>Only pawns whose capacity levels are in the ranges listed below will be selected. Capacities not listed in this section will be ignored.</LordKuper.Common.PawnFilter.PawnCapacityLimitsTooltip>
+	<LordKuper.Common.PawnFilter.FilterWorkCapacitiesOnTooltip>Pawns will be filtered by their work capacities.</LordKuper.Common.PawnFilter.FilterWorkCapacitiesOnTooltip>
+	<LordKuper.Common.PawnFilter.FilterWorkCapacitiesOffTooltip>Pawn work capacities will be ignored.</LordKuper.Common.PawnFilter.FilterWorkCapacitiesOffTooltip>
+	<LordKuper.Common.PawnFilter.WorkCapacityLimitsLabel>Pawn work capacities</LordKuper.Common.PawnFilter.WorkCapacityLimitsLabel>
+	<LordKuper.Common.PawnFilter.WorkCapacityLimitsTooltip>Only pawns that are capable of performing the work types enabled below and are not capable of performing the work types disabled below will be selected. The ability to perform work types not listed in this section will be ignored.</LordKuper.Common.PawnFilter.WorkCapacityLimitsTooltip>
+	<LordKuper.Common.PawnFilter.FilterPawnSkillsOnTooltip>Pawns will be filtered by their skill levels.</LordKuper.Common.PawnFilter.FilterPawnSkillsOnTooltip>
+	<LordKuper.Common.PawnFilter.FilterPawnSkillsOffTooltip>Pawns' skill levels will be ignored.</LordKuper.Common.PawnFilter.FilterPawnSkillsOffTooltip>
+	<LordKuper.Common.PawnFilter.PawnSkillLimitsLabel>Pawn skills</LordKuper.Common.PawnFilter.PawnSkillLimitsLabel>
+	<LordKuper.Common.PawnFilter.PawnSkillLimitsTooltip>Only pawns whose skill levels are in the ranges listed below will be selected. Skills not listed in this section will be ignored.</LordKuper.Common.PawnFilter.PawnSkillLimitsTooltip>
+	<LordKuper.Common.PawnFilter.FilterPawnStatsOnTooltip>Pawns will be filtered by their stat levels.</LordKuper.Common.PawnFilter.FilterPawnStatsOnTooltip>
+	<LordKuper.Common.PawnFilter.FilterPawnStatsOffTooltip>Pawns' stat levels will be ignored.</LordKuper.Common.PawnFilter.FilterPawnStatsOffTooltip>
+	<LordKuper.Common.PawnFilter.PawnStatLimitsLabel>Pawn stats</LordKuper.Common.PawnFilter.PawnStatLimitsLabel>
+	<LordKuper.Common.PawnFilter.PawnStatLimitsTooltip>Only pawns whose stat levels are in the ranges listed below will be selected. Stats not listed in this section will be ignored.</LordKuper.Common.PawnFilter.PawnStatLimitsTooltip>
+	<LordKuper.Common.PawnFilter.FilterPawnPrimaryWeaponTypesOnTooltip>Pawns will be filtered by their primary weapons.</LordKuper.Common.PawnFilter.FilterPawnPrimaryWeaponTypesOnTooltip>
+	<LordKuper.Common.PawnFilter.FilterPawnPrimaryWeaponTypesOffTooltip>Pawns' weapons will be ignored.</LordKuper.Common.PawnFilter.FilterPawnPrimaryWeaponTypesOffTooltip>
+	<LordKuper.Common.PawnFilter.AllowedPawnPrimaryWeaponTypesLabel>Pawn weapons</LordKuper.Common.PawnFilter.AllowedPawnPrimaryWeaponTypesLabel>
+	<LordKuper.Common.PawnFilter.AllowedPawnPrimaryWeaponTypesTooltip>Only pawns whose primary weapons are of types enabled below will be selected.</LordKuper.Common.PawnFilter.AllowedPawnPrimaryWeaponTypesTooltip>
+</LanguageData>

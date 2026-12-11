@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using JetBrains.Annotations;
@@ -139,6 +140,7 @@ public static class WorkTypeThingRuleWidget
         var gapRect = Layout.DoVerticalGap(remRect, out remRect);
         y += gapRect.height;
         foreach (var statWeight in statWeights)
+        {
             y += Fields.DoLabeledFloatSlider(remRect, 0, [
                     // StatDefName is the dictionary key for this StatWeight — always non-null for an existing entry
                     new IconButton(Textures.Actions.Delete,
@@ -147,6 +149,7 @@ public static class WorkTypeThingRuleWidget
                 ], statWeight.StatDef?.LabelCap ?? statWeight.StatDefName ?? string.Empty,
                 statWeight.StatDef?.description, ref statWeight.Weight, -1 * StatWeight.WeightCap,
                 StatWeight.WeightCap, 0.1f, null, out remRect);
+        }
         return y;
     }
 
@@ -303,8 +306,10 @@ public static class WorkTypeThingRuleWidget
         if (!stats.Any()) return stringBuilder.ToString();
         _ = stringBuilder.AppendLine();
         foreach (var stat in stats)
-            _ = stringBuilder.AppendLine(
+        {
+            _ = stringBuilder.AppendLine(CultureInfo.CurrentCulture,
                 $"- {stat.LabelCap} = {StatHelper.GetStatValue(thing, stat):N2}");
+        }
         return stringBuilder.ToString();
     }
 
@@ -328,8 +333,10 @@ public static class WorkTypeThingRuleWidget
             ? ThingMaker.MakeThing(def, GenStuff.DefaultStuffFor(def))
             : ThingMaker.MakeThing(def);
         foreach (var stat in stats)
-            _ = stringBuilder.AppendLine(
+        {
+            _ = stringBuilder.AppendLine(CultureInfo.CurrentCulture,
                 $"- {stat.LabelCap} = {StatHelper.GetStatValue(thing, stat):N2}");
+        }
         return stringBuilder.ToString();
     }
 }

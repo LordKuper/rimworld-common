@@ -42,7 +42,7 @@ public static class PawnBox
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="pawns" /> is null.</exception>
     public static void DoPawnBox(Rect rect, ref Vector2 scrollPosition, IReadOnlyList<Pawn> pawns)
     {
-        if (pawns == null) throw new ArgumentNullException(nameof(pawns));
+        ArgumentNullException.ThrowIfNull(pawns);
         var font = Text.Font;
         var anchor = Text.Anchor;
         var color = GUI.color;

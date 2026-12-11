@@ -67,7 +67,10 @@ internal static class SkillStatMap
         }
 
         _map = new Dictionary<SkillDef, HashSet<StatDef>>(skillDefs.Count);
-        foreach (var skill in skillDefs) _map[skill] = [];
+        foreach (var skill in skillDefs)
+        {
+            _map[skill] = [];
+        }
         foreach (var stat in statDefs)
         {
             if (stat.skillNeedFactors != null)
@@ -79,7 +82,10 @@ internal static class SkillStatMap
                     if (!_map.TryGetValue(needFactor.skill, out var stats)) continue;
                     stats.Add(stat);
                     if (stat.statFactors == null) continue;
-                    foreach (var f in stat.statFactors) stats.Add(f);
+                    foreach (var f in stat.statFactors)
+                    {
+                        stats.Add(f);
+                    }
                 }
 
             if (stat.skillNeedOffsets != null)
@@ -89,11 +95,17 @@ internal static class SkillStatMap
                     if (!_map.TryGetValue(needOffset.skill, out var stats)) continue;
                     stats.Add(stat);
                     if (stat.statFactors == null) continue;
-                    foreach (var f in stat.statFactors) stats.Add(f);
+                    foreach (var f in stat.statFactors)
+                    {
+                        stats.Add(f);
+                    }
                 }
         }
 #if DEBUG
-        foreach (var kvp in _map) Logger.LogMessage($"{kvp.Key.defName}: {string.Join(", ", kvp.Value)}");
+        foreach (var kvp in _map)
+        {
+            Logger.LogMessage($"{kvp.Key.defName}: {string.Join(", ", kvp.Value)}");
+        }
 #endif
     }
 }
