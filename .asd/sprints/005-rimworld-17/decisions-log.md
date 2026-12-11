@@ -37,3 +37,8 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 ## Entries
 
 <!-- entries appended below this line -->
+
+## 2026-12-12 — Promote current documentation
+
+- **Decision**: Publish flat project requirements and current stack documentation with shared HTML assets; preserve historical design documents in place.
+- **Rationale**: Reflect the accepted RimWorld 1.7 implementation and previously approved technology choices. No subsystem decomposition or UI design change is needed.
