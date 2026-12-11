@@ -49,6 +49,8 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 - 2026-12-11 — verified configuration switching Release → Debug → Release: each output matches its configuration; DLL hash differences were caused by embedded Git revision metadata.
 - 2026-12-11 — quality waiver: user approved `CheckNamespace` suppression only in `Source/LordKuper.Common.Tests/RimWorldResolverSetup.cs`; the global NUnit fixture must register the assembly-wide resolver.
 - 2026-12-11 — impl-review wave-1/iter-01: finding 1 resolved by user-approved waiver; finding 2 routed to impl review-fix.
+- 2026-12-11 — route review-fix 2: escalated, dispatch HEAD 0e05674; risk change: cross-domain
+- 2026-12-11 — impl fix for wave-1/iter-01: findings resolved. Finding 1 has the scoped user waiver; finding 2 fixed in 4973c1b and requires tester verification of success and zero-discovery failure.
 - 2026-12-11 — route D-1: escalated, dispatch HEAD aa41f6d; risk change: cross-domain
 - 2026-12-11 — reconstruction: landed D-1 in a347958 with test-plan status fixed in 50085e0; re-dispatched none. Full coverage validation returns to impl-test.
 - 2026-12-11 — impl test-fix: defects D-1 resolved
