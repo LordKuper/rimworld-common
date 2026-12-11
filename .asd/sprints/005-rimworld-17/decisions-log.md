@@ -37,3 +37,8 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 ## Entries
 
 <!-- entries appended below this line -->
+
+## 2026-12-12 — Retrospective
+
+- **Decision**: Record retrospective using the empty-log branch, with no systemic proposals.
+- **Rationale**: No friction entries; timing candidates were reviewed against their actual migration and review work. No checklist candidates.
